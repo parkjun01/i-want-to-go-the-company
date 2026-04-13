@@ -7,7 +7,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap');
 
-        /* 기본 레이아웃 및 배경 */
+        /* 기본 스타일 */
         body {
             font-family: 'Noto Sans KR', sans-serif;
             background-color: #f4f7f9;
@@ -17,6 +17,8 @@
             flex-direction: column;
             align-items: center;
             color: #333;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         /* 컨트롤 버튼 바 */
@@ -25,8 +27,8 @@
             gap: 12px;
             margin-bottom: 25px;
             position: sticky;
-            top: 20px;
-            z-index: 1000;
+            top: 10px;
+            z-index: 9999;
         }
 
         .btn {
@@ -36,7 +38,7 @@
             border: none;
             border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
             transition: all 0.2s;
             display: flex;
             align-items: center;
@@ -47,7 +49,7 @@
         .btn-pdf { background-color: #d32f2f; }
         .btn-word { background-color: #2b579a; }
         .btn-photo { background-color: #455a64; }
-        .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+        .btn:hover { transform: translateY(-2px); opacity: 0.95; box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
 
         /* A4 규격 설정 */
         .a4-page {
@@ -59,6 +61,10 @@
             margin-bottom: 40px;
             box-sizing: border-box;
             position: relative;
+        }
+
+        /* 페이지 강제 분할 */
+        .page-break {
             page-break-after: always;
         }
 
@@ -79,11 +85,11 @@
             border-left: 5px solid #1a1a1a;
             padding-left: 12px;
             margin-top: 35px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             color: #1a1a1a;
         }
 
-        /* 테이블 공통 스타일 */
+        /* 테이블 스타일 */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -101,13 +107,13 @@
         }
 
         th {
-            background-color: #f9f9f9;
+            background-color: #f9f9f9 !important;
             font-weight: 700;
         }
 
         .align-left { text-align: left; padding-left: 15px; }
 
-        /* 사진 영역 디자인 */
+        /* 사진 영역 */
         .photo-area {
             width: 105px;
             height: 140px;
@@ -140,7 +146,7 @@
 
         .photo-area:hover .photo-overlay { opacity: 1; }
 
-        /* 자기소개서 전용 스타일 */
+        /* 자기소개서 스타일 */
         .personal-header {
             border-top: 2px solid #111;
             border-bottom: 1px solid #ddd;
@@ -160,13 +166,12 @@
             border-bottom: 1px solid #333;
             padding-bottom: 8px;
         }
-        /* 줄바꿈을 최소화한 자연스러운 텍스트 스타일 */
         .intro-content {
             font-size: 14.5px;
             line-height: 1.9;
             text-align: justify;
             color: #333;
-            word-spacing: -0.5px;
+            word-spacing: -0.2px;
         }
 
         .doc-footer {
@@ -177,16 +182,25 @@
 
         /* 인쇄 최적화 */
         @media print {
-            body { background: white; padding: 0; }
-            .controls { display: none; }
-            .a4-page { box-shadow: none; margin: 0; border: none; padding: 25mm 20mm; }
+            body { background: none !important; padding: 0 !important; margin: 0 !important; }
+            .controls { display: none !important; }
+            .a4-page { 
+                box-shadow: none !important; 
+                margin: 0 !important; 
+                border: none !important; 
+                padding: 15mm 15mm !important;
+                width: 210mm !important;
+                height: 297mm !important;
+            }
             @page { size: A4; margin: 0; }
+            th { background-color: #f9f9f9 !important; }
         }
     </style>
 </head>
 <body>
 
     <div class="controls">
+        <!-- onclick 이벤트에 직접 window.print()를 연결하여 확실하게 작동하도록 수정 -->
         <button class="btn btn-pdf" onclick="window.print()">📄 PDF로 저장 / 인쇄</button>
         <button class="btn btn-word" onclick="exportToWord()">📘 Word 파일로 저장</button>
         <button class="btn btn-photo" onclick="document.getElementById('fileIn').click()">📷 사진 추가/변경</button>
@@ -196,13 +210,13 @@
 
     <div id="capture-area">
         <!-- 1페이지: 입사지원서 -->
-        <div class="a4-page">
+        <div class="a4-page page-break">
             <h1>입 사 지 원 서</h1>
 
             <h2>1. 인적사항</h2>
             <table>
                 <tr>
-                    <td rowspan="4" style="width: 120px; border-bottom: 2px solid #222;">
+                    <td rowspan="4" style="width: 120px;">
                         <div class="photo-area" onclick="document.getElementById('fileIn').click()">
                             <img id="mainPhoto" src="KakaoTalk_20260413_161412151.jpg" alt="증명사진" onerror="this.src='https://via.placeholder.com/105x140?text=PHOTO'">
                             <div class="photo-overlay">클릭하여 변경</div>
@@ -224,8 +238,8 @@
                     <td colspan="3" class="align-left">parkjun0127@naver.com</td>
                 </tr>
                 <tr>
-                    <th style="border-bottom: 2px solid #222;">현주소</th>
-                    <td colspan="3" class="align-left" style="border-bottom: 2px solid #222;">충청북도 청주시 서원구 사직대로 104번길 22-6, 208호</td>
+                    <th>현주소</th>
+                    <td colspan="3" class="align-left">충청북도 청주시 서원구 사직대로 104번길 22-6, 208호</td>
                 </tr>
             </table>
 
@@ -286,14 +300,14 @@
                 <tr><td>2023.06.23</td><td>컴퓨터활용능력</td><td>1급</td><td>대한상공회의소</td></tr>
                 <tr><td>2023.09.12</td><td>네트워크관리사</td><td>2급</td><td>한국정보통신자격협회</td></tr>
                 <tr><td>2020.01.16</td><td>자동차운전면허</td><td>1종 보통</td><td>강원지방경찰청</td></tr>
-                <tr><th colspan="4" style="background-color: #f1f1f1; border-top: 2px solid #222;">병역 사항</th></tr>
+                <tr><th colspan="4" style="background-color: #f1f1f1 !important;">병역 사항</th></tr>
                 <tr>
                     <th>복무기간</th>
                     <td colspan="3" class="align-left">2020. 05. 04 ~ 2022. 02. 03 (공군 병장 만기제대)</td>
                 </tr>
                 <tr>
                     <th>보직/직무</th>
-                    <td colspan="3" class="align-left"><strong>공군 중장비 운전병</strong> (장비 운용 및 현장 관리 실무 수행)</td>
+                    <td colspan="3" class="align-left"><strong>공군 중장비 운전병</strong> (장비 운용 실무 수행)</td>
                 </tr>
             </table>
 
@@ -365,11 +379,12 @@
             const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
                 "<head><meta charset='utf-8'><style>" +
                 "body { font-family: 'Malgun Gothic', sans-serif; }" +
-                "table { border-collapse: collapse; width: 100%; border: 1px solid black; }" +
+                "table { border-collapse: collapse; width: 100%; border: 1.5px solid black; }" +
                 "th, td { border: 1px solid black; padding: 6px; text-align: center; font-size: 10pt; }" +
                 "th { background-color: #f2f2f2; font-weight: bold; }" +
                 "h1 { text-align: center; font-size: 22pt; text-decoration: underline; }" +
                 "h2 { font-size: 12pt; border-left: 5px solid black; padding-left: 5px; margin-top: 20px; }" +
+                ".personal-header { border-top: 2px solid black; border-bottom: 1px solid gray; padding: 5px 0; margin-bottom: 20px; }" +
                 ".intro-title { font-weight: bold; font-size: 11pt; border-bottom: 1px solid #ccc; }" +
                 ".intro-content { font-size: 10pt; line-height: 1.6; text-align: justify; }" +
                 ".doc-footer { text-align: center; margin-top: 40px; }" +
