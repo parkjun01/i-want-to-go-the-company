@@ -7,10 +7,10 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap');
 
-        /* 기본 스타일 */
+        /* 기본 레이아웃 및 배경 */
         body {
             font-family: 'Noto Sans KR', sans-serif;
-            background-color: #f0f2f5;
+            background-color: #f4f7f9;
             margin: 0;
             padding: 40px 0;
             display: flex;
@@ -22,8 +22,8 @@
         /* 컨트롤 버튼 바 */
         .controls {
             display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 12px;
+            margin-bottom: 25px;
             position: sticky;
             top: 20px;
             z-index: 1000;
@@ -31,12 +31,12 @@
 
         .btn {
             padding: 12px 24px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             border: none;
             border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             transition: all 0.2s;
             display: flex;
             align-items: center;
@@ -44,18 +44,18 @@
             color: white;
         }
 
-        .btn-pdf { background-color: #e74c3c; }
+        .btn-pdf { background-color: #d32f2f; }
         .btn-word { background-color: #2b579a; }
-        .btn-photo { background-color: #34495e; }
-        .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+        .btn-photo { background-color: #455a64; }
+        .btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
-        /* A4 페이지 설정 */
+        /* A4 규격 설정 */
         .a4-page {
             width: 210mm;
             min-height: 297mm;
             padding: 25mm 20mm;
             background: white;
-            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
             margin-bottom: 40px;
             box-sizing: border-box;
             position: relative;
@@ -64,34 +64,36 @@
 
         h1 {
             text-align: center;
-            font-size: 30px;
+            font-size: 32px;
             font-weight: 700;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
             text-decoration: underline;
-            text-underline-offset: 8px;
-            letter-spacing: 10px;
+            text-underline-offset: 10px;
+            letter-spacing: 12px;
+            color: #1a1a1a;
         }
 
         h2 {
             font-size: 17px;
             font-weight: 700;
-            border-left: 5px solid #2c3e50;
+            border-left: 5px solid #1a1a1a;
             padding-left: 12px;
-            margin-top: 30px;
+            margin-top: 35px;
             margin-bottom: 15px;
-            color: #2c3e50;
+            color: #1a1a1a;
         }
 
-        /* 테이블 스타일 */
+        /* 테이블 공통 스타일 */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             table-layout: fixed;
+            border: 1.5px solid #222;
         }
 
         th, td {
-            border: 1px solid #444;
+            border: 1px solid #222;
             padding: 10px 8px;
             font-size: 13.5px;
             text-align: center;
@@ -99,25 +101,22 @@
         }
 
         th {
-            background-color: #f8f9fa;
+            background-color: #f9f9f9;
             font-weight: 700;
         }
 
         .align-left { text-align: left; padding-left: 15px; }
 
-        /* 사진 영역 */
+        /* 사진 영역 디자인 */
         .photo-area {
             width: 105px;
             height: 140px;
             margin: 0 auto;
-            border: 1px solid #444;
+            border: 1px solid #222;
             position: relative;
             cursor: pointer;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #fdfdfd;
+            background-color: #fafafa;
         }
 
         .photo-area img {
@@ -134,68 +133,68 @@
             color: white;
             font-size: 10px;
             padding: 4px 0;
+            text-align: center;
             opacity: 0;
             transition: opacity 0.2s;
         }
 
         .photo-area:hover .photo-overlay { opacity: 1; }
 
-        /* 자기소개서 스타일 */
-        .personal-info-header {
-            border-top: 2px solid #333;
-            border-bottom: 1px solid #ccc;
-            padding: 10px 0;
-            margin-bottom: 35px;
+        /* 자기소개서 전용 스타일 */
+        .personal-header {
+            border-top: 2px solid #111;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+            margin-bottom: 40px;
             display: flex;
             justify-content: space-between;
-            font-size: 14px;
+            font-size: 14.5px;
         }
 
-        .intro-item { margin-bottom: 35px; }
+        .intro-block { margin-bottom: 40px; }
         .intro-title {
             font-weight: 700;
-            font-size: 16px;
-            margin-bottom: 10px;
-            color: #000;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 5px;
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
-        .intro-text {
+        /* 줄바꿈을 최소화한 자연스러운 텍스트 스타일 */
+        .intro-content {
             font-size: 14.5px;
-            line-height: 1.85;
+            line-height: 1.9;
             text-align: justify;
             color: #333;
-            white-space: pre-line;
+            word-spacing: -0.5px;
         }
 
-        .final-footer {
-            margin-top: 60px;
+        .doc-footer {
+            margin-top: 70px;
             text-align: center;
             font-size: 16px;
         }
 
-        /* 프린트 설정 */
+        /* 인쇄 최적화 */
         @media print {
             body { background: white; padding: 0; }
             .controls { display: none; }
-            .a4-page { box-shadow: none; margin: 0; border: none; }
+            .a4-page { box-shadow: none; margin: 0; border: none; padding: 25mm 20mm; }
             @page { size: A4; margin: 0; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 상단 버튼 바 -->
     <div class="controls">
         <button class="btn btn-pdf" onclick="window.print()">📄 PDF로 저장 / 인쇄</button>
         <button class="btn btn-word" onclick="exportToWord()">📘 Word 파일로 저장</button>
-        <button class="btn btn-photo" onclick="document.getElementById('imgInput').click()">📷 사진 추가/변경</button>
+        <button class="btn btn-photo" onclick="document.getElementById('fileIn').click()">📷 사진 추가/변경</button>
     </div>
 
-    <!-- 사진 업로드 숨겨진 인풋 -->
-    <input type="file" id="imgInput" style="display:none" accept="image/*" onchange="loadPhoto(this)">
+    <input type="file" id="fileIn" style="display:none" accept="image/*" onchange="updatePhoto(this)">
 
-    <div id="print-content">
+    <div id="capture-area">
         <!-- 1페이지: 입사지원서 -->
         <div class="a4-page">
             <h1>입 사 지 원 서</h1>
@@ -203,9 +202,9 @@
             <h2>1. 인적사항</h2>
             <table>
                 <tr>
-                    <td rowspan="4" style="width: 120px;">
-                        <div class="photo-area" onclick="document.getElementById('imgInput').click()">
-                            <img id="profileImg" src="KakaoTalk_20260413_161412151.jpg" alt="사진" onerror="this.src='https://via.placeholder.com/105x140?text=%EC%82%AC%EC%A7%84%EB%B6%80%EC%B0%A9'">
+                    <td rowspan="4" style="width: 120px; border-bottom: 2px solid #222;">
+                        <div class="photo-area" onclick="document.getElementById('fileIn').click()">
+                            <img id="mainPhoto" src="KakaoTalk_20260413_161412151.jpg" alt="증명사진" onerror="this.src='https://via.placeholder.com/105x140?text=PHOTO'">
                             <div class="photo-overlay">클릭하여 변경</div>
                         </div>
                     </td>
@@ -225,17 +224,17 @@
                     <td colspan="3" class="align-left">parkjun0127@naver.com</td>
                 </tr>
                 <tr>
-                    <th>현주소</th>
-                    <td colspan="3" class="align-left">충청북도 청주시 서원구 사직대로 104번길 22-6, 208호</td>
+                    <th style="border-bottom: 2px solid #222;">현주소</th>
+                    <td colspan="3" class="align-left" style="border-bottom: 2px solid #222;">충청북도 청주시 서원구 사직대로 104번길 22-6, 208호</td>
                 </tr>
             </table>
 
             <h2>2. 학력사항</h2>
             <table>
                 <tr>
-                    <th style="width: 30%;">기간</th>
+                    <th style="width: 32%;">기간</th>
                     <th>학교명</th>
-                    <th style="width: 25%;">전공</th>
+                    <th style="width: 23%;">전공</th>
                     <th style="width: 15%;">상태</th>
                 </tr>
                 <tr><td>2008.03 ~ 2014.02</td><td>신하초등학교</td><td>-</td><td>졸업</td></tr>
@@ -248,10 +247,10 @@
             <h2>3. 이수 성적 상세 (충북대학교 / 평균평점: 4.33)</h2>
             <table>
                 <tr>
-                    <th style="width: 15%;">학기</th>
+                    <th style="width: 16%;">학기</th>
                     <th>상세 이수 과목</th>
                     <th style="width: 12%;">성적</th>
-                    <th style="width: 15%;">평점</th>
+                    <th style="width: 14%;">평점</th>
                 </tr>
                 <tr>
                     <td rowspan="2">1학기</td>
@@ -278,7 +277,7 @@
             <h2>4. 자격사항 및 병역</h2>
             <table>
                 <tr>
-                    <th style="width: 20%;">취득일자</th>
+                    <th style="width: 22%;">취득일자</th>
                     <th>자격명</th>
                     <th style="width: 18%;">등급/점수</th>
                     <th style="width: 25%;">발급기관</th>
@@ -287,22 +286,22 @@
                 <tr><td>2023.06.23</td><td>컴퓨터활용능력</td><td>1급</td><td>대한상공회의소</td></tr>
                 <tr><td>2023.09.12</td><td>네트워크관리사</td><td>2급</td><td>한국정보통신자격협회</td></tr>
                 <tr><td>2020.01.16</td><td>자동차운전면허</td><td>1종 보통</td><td>강원지방경찰청</td></tr>
-                <tr><th colspan="4" style="background-color: #f1f1f1;">병역 사항</th></tr>
+                <tr><th colspan="4" style="background-color: #f1f1f1; border-top: 2px solid #222;">병역 사항</th></tr>
                 <tr>
                     <th>복무기간</th>
                     <td colspan="3" class="align-left">2020. 05. 04 ~ 2022. 02. 03 (공군 병장 만기제대)</td>
                 </tr>
                 <tr>
                     <th>보직/직무</th>
-                    <td colspan="3" class="align-left"><strong>공군 중장비 운전병</strong> (장비 운용 및 현장 관리 담당)</td>
+                    <td colspan="3" class="align-left"><strong>공군 중장비 운전병</strong> (장비 운용 및 현장 관리 실무 수행)</td>
                 </tr>
             </table>
 
-            <div class="final-footer">
+            <div class="doc-footer">
                 <p>위 기재사항은 사실과 다름없음을 확인합니다.</p>
                 <br>
                 <p>2026년 04월 13일</p>
-                <p style="font-size: 18px; font-weight: bold;">지 원 자 : 박 준 (인)</p>
+                <p style="font-size: 19px; font-weight: 700;">지 원 자 : 박 준 (인)</p>
             </div>
         </div>
 
@@ -310,90 +309,78 @@
         <div class="a4-page">
             <h1>자 기 소 개 서</h1>
 
-            <div class="personal-info-header">
+            <div class="personal-header">
                 <span><strong>지원분야:</strong> 재무 / 회계 / IT융합</span>
                 <span><strong>성명:</strong> 박 준 (PARK JUN)</span>
                 <span><strong>연락처:</strong> 010-3639-1297</span>
             </div>
 
-            <div class="intro-item">
+            <div class="intro-block">
                 <div class="intro-title">1. 성장과정 및 가치관: 실패를 분석하며 찾은 나만의 방향성</div>
-                <div class="intro-text">여러 번의 대입 실패는 저에게 단순히 열심히 하는 것보다 나에게 맞는 방향을 잡는 것이 얼마나 중요한지 가르쳐준 계기가 되었습니다. 낙심하기보다 제가 가진 수치 분석 능력을 활용할 수 있는 길을 찾았고, 컴퓨터공학과 경영학을 결합한 진로를 스스로 설계했습니다. 
-
-그 시작으로 2023년부터 학점은행제 컴퓨터공학 과정을 누구의 도움 없이 스스로 설계하여 2024년 8월 23일에 학위를 취득했습니다. 이후 충북대학교 경영정보학과에 편입하여 본격적으로 전공 공부에 매진했습니다. 특히 회계원리, 재무관리, 경영통계학 등 숫자를 다루는 핵심 과목에서 모두 A+를 받으며 제가 세운 계획과 노력이 틀리지 않았음을 증명해 왔습니다. 이러한 주도적인 태도는 회사에서 업무를 파악하고 성과를 내는 데에도 큰 밑거름이 될 것입니다.</div>
+                <div class="intro-content">여러 번의 대입 실패는 저에게 단순히 열심히 하는 것보다 나에게 맞는 방향을 잡는 것이 얼마나 중요한지 가르쳐준 계기가 되었습니다. 낙심하기보다 제가 가진 수치 분석 능력을 활용할 수 있는 길을 찾았고, 컴퓨터공학과 경영학을 결합한 진로를 스스로 설계했습니다. 그 시작으로 2023년부터 학점은행제 컴퓨터공학 과정을 누구의 도움 없이 스스로 설계하여 2024년 8월 23일에 학위를 취득했습니다. 이후 충북대학교 경영정보학과에 편입하여 본격적으로 전공 공부에 매진했습니다. 특히 회계원리, 재무관리, 경영통계학 등 숫자를 다루는 핵심 과목에서 모두 A+를 받으며 제가 세운 계획과 노력이 틀리지 않았음을 증명해 왔습니다. 이러한 주도적인 태도는 회사에서 업무를 파악하고 성과를 내는 데에도 큰 밑거름이 될 것입니다.</div>
             </div>
 
-            <div class="intro-item">
+            <div class="intro-block">
                 <div class="intro-title">2. 성격의 장단점: 차분한 분석과 전략적인 접근</div>
-                <div class="intro-text">저는 참을성이 강하고 감정 기복이 적어, 어려운 상황에 직면해도 당황하지 않고 차분하게 상황을 파악하려 노력하는 편입니다. 특히 일을 시작할 때 무작정 부딪히기보다, 이미 성공한 사람들의 사례나 기존 데이터를 먼저 분석하여 저에게 적용하는 습관이 있습니다. 이러한 방식은 시행착오를 줄이고 목표한 성과를 더 확실하게 쟁취할 수 있게 해줍니다. 
-
-다만, 신중하게 분석하고 전략을 세우는 과정에서 초기 실행 속도가 조금 늦어질 수 있다는 점이 단점입니다. 이를 보완하기 위해 업무 시작 전 마감 기한을 고려한 타임라인을 먼저 설정하고, 분석 단계별로 시간을 제한하여 효율적으로 움직이려 노력하고 있습니다. 재무 업무에서도 이러한 차분함과 분석적인 태도로 정확한 결과물을 만들어내겠습니다.</div>
+                <div class="intro-content">저는 참을성이 강하고 감정 기복이 적어, 어려운 상황에 직면해도 당황하지 않고 차분하게 상황을 파악하려 노력하는 편입니다. 특히 일을 시작할 때 무작정 부딪히기보다, 이미 성공한 사람들의 사례나 기존 데이터를 먼저 분석하여 저에게 적용하는 습관이 있습니다. 이러한 방식은 시행착오를 줄이고 목표한 성과를 더 확실하게 쟁취할 수 있게 해줍니다. 신중하게 분석하고 전략을 세우는 과정에서 초기 실행 속도가 조금 늦어질 수 있다는 점이 단점입니다. 이를 보완하기 위해 업무 시작 전 마감 기한을 고려한 타임라인을 먼저 설정하고, 분석 단계별로 시간을 제한하여 효율적으로 움직이려 노력하고 있습니다. 재무 업무에서도 이러한 차분함과 분석적인 태도로 정확한 결과물을 만들어내겠습니다.</div>
             </div>
 
-            <div class="intro-item">
+            <div class="intro-block">
                 <div class="intro-title">3. 직무 역량 및 장점: 재무 전문성과 최신 IT 기술의 조화</div>
-                <div class="intro-text">재무 업무는 정확한 기록을 넘어, 데이터를 통해 기업의 미래 가치를 판단하는 일이라고 생각합니다. 지난 학기 회계원리와 재무관리 수업을 통해 기초를 다졌다면, 이번 학기에는 원가회계와 중급회계를 수강하며 더욱 심화된 전문 지식을 쌓고 있습니다. 복잡한 비용 구조를 분석하고 정교한 자금 흐름을 파악하는 과정에 큰 흥미를 느끼며 실무적 기반을 다지고 있습니다. 
-
-또한, 현재 시스템분석 및 설계 수업을 들으면서 업무 프로세스를 최적화하고 효율성을 높이는 역량을 기르고 있습니다. 이 과정에서 최신 AI 기술을 실무에 어떻게 접목할 수 있을지 고민하며 데이터 분석의 속도와 정확도를 높이는 AI 활용력을 키우고 있습니다. 공학적 사고를 재무 실무에 접목하여 효율적이고 정확한 의사결정을 지원하는 재무 담당자가 되겠습니다.</div>
+                <div class="intro-content">재무 업무는 정확한 기록을 넘어, 데이터를 통해 기업의 미래 가치를 판단하는 일이라고 생각합니다. 지난 학기 회계원리와 재무관리 수업을 통해 기초를 다졌다면, 이번 학기에는 원가회계와 중급회계를 수강하며 더욱 심화된 전문 지식을 쌓고 있습니다. 복잡한 비용 구조를 분석하고 정교한 자금 흐름을 파악하는 과정에 큰 흥미를 느끼며 실무적 기반을 다지고 있습니다. 또한, 현재 시스템분석 및 설계 수업을 들으면서 업무 프로세스를 최적화하고 효율성을 높이는 역량을 기르고 있습니다. 이 과정에서 최신 AI 기술을 실무에 어떻게 접목할 수 있을지 고민하며 데이터 분석의 속도와 정확도를 높이는 AI 활용력을 키우고 있습니다. 공학적 사고를 재무 실무에 접목하여 효율적이고 정확한 의사결정을 지원하는 재무 담당자가 되겠습니다.</div>
             </div>
 
-            <div class="intro-item">
+            <div class="intro-block">
                 <div class="intro-title">4. 어려운 상황 극복 경험: 낯선 환경을 배움의 기회로 바꾼 경험</div>
-                <div class="intro-text">공군 중장비 운전병으로 복무하던 시절, 자대 배치를 받고 제가 가장 다루기 힘들었던 장비를 담당하게 된 적이 있습니다. 처음에는 당황스러웠지만, 이를 기피하기보다 확실히 내 것으로 만들겠다는 목표를 세웠습니다. 일과 후에도 장비 매뉴얼을 반복해서 읽고, 선임과 간부님들께 조언을 구하며 저만의 운용 노하우를 정리했습니다. 
-
-이런 노력 끝에 결국 부대에서 해당 장비를 가장 능숙하게 다루는 병사로 인정받을 수 있었고, 간부님들께 어떤 일이든 믿고 맡길 수 있다는 신뢰를 얻었습니다. 낯선 분야라도 포기하지 않고 정면으로 마주하는 저의 적응력은, 입사 후 새로운 시스템이나 복잡한 업무 환경에 빠르게 적응하는 원동력이 될 것입니다.</div>
+                <div class="intro-content">공군 중장비 운전병으로 복무하던 시절, 자대 배치를 받고 제가 가장 다루기 힘들었던 장비를 담당하게 된 적이 있습니다. 처음에는 당황스러웠지만, 이를 기피하기보다 확실히 내 것으로 만들겠다는 목표를 세웠습니다. 일과 후에도 장비 매뉴얼을 반복해서 읽고, 선임과 간부님들께 조언을 구하며 저만의 운용 노하우를 정리했습니다. 이런 노력 끝에 결국 부대에서 해당 장비를 가장 능숙하게 다루는 병사로 인정받을 수 있었고, 간부님들께 어떤 일이든 믿고 맡길 수 있다는 신뢰를 얻었습니다. 낯선 분야라도 포기하지 않고 정면으로 마주하는 저의 적응력은, 입사 후 새로운 시스템이나 복잡한 업무 환경에 빠르게 적응하는 원동력이 될 것입니다.</div>
             </div>
 
-            <div class="intro-item">
+            <div class="intro-block">
                 <div class="intro-title">5. 지원동기 및 포부: 현장과 데이터를 모두 이해하는 재무 인재</div>
-                <div class="intro-text">군 생활 동안 직접 장비를 다루고 현장의 물류 흐름을 경험하며, 실제 비용이 발생하는 원천에 대해 깊이 고민해 볼 수 있었습니다. 여기에 대학에서 배운 컴퓨터공학적 논리와 재무 전공 지식을 더해, 현장의 상황을 데이터로 정확히 읽어낼 수 있는 재무 사원이 되고자 합니다. 
-
-입사 후에는 제가 가진 AI 및 IT 역량을 활용하여 단순 반복되는 재무 업무를 효율화하고, 대학에서 배운 계량적인 분석 기법들을 실무에 적극적으로 적용해 보고 싶습니다. 어떠한 과업이 주어지든 군 시절 장비를 마스터했던 집념으로 끝까지 책임지고 완수하여 회사의 재무적 안정에 기여하겠습니다.</div>
+                <div class="intro-content">군 생활 동안 직접 장비를 다루고 현장의 물류 흐름을 경험하며, 실제 비용이 발생하는 원천에 대해 깊이 고민해 볼 수 있었습니다. 여기에 대학에서 배운 컴퓨터공학적 논리와 재무 전공 지식을 더해, 현장의 상황을 데이터로 정확히 읽어낼 수 있는 재무 사원이 되고자 합니다. 입사 후에는 제가 가진 AI 및 IT 역량을 활용하여 단순 반복되는 재무 업무를 효율화하고, 대학에서 배운 계량적인 분석 기법들을 실무에 적극적으로 적용해 보고 싶습니다. 어떠한 과업이 주어지든 군 시절 장비를 마스터했던 집념으로 끝까지 책임지고 완수하여 회사의 재무적 안정에 기여하겠습니다.</div>
             </div>
 
-            <div class="final-footer">
+            <div class="doc-footer">
                 <p>2026년 04월 13일</p>
-                <p style="font-size: 18px; font-weight: bold;">지 원 자 : 박 준 (인)</p>
+                <p style="font-size: 19px; font-weight: 700;">지 원 자 : 박 준 (인)</p>
             </div>
         </div>
     </div>
 
     <script>
-        // 사진 업로드 및 미리보기
-        function loadPhoto(input) {
+        // 사진 파일 읽기 및 브라우저 적용
+        function updatePhoto(input) {
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    document.getElementById('profileImg').src = e.target.result;
+                    document.getElementById('mainPhoto').src = e.target.result;
                 };
                 reader.readAsDataURL(input.files[0]);
             }
         }
 
-        // 워드 파일로 내보내기 (HTML 호환 방식)
+        // Word 저장 (호환을 위한 .doc 포맷)
         function exportToWord() {
-            const content = document.getElementById('print-content').innerHTML;
+            const html = document.getElementById('capture-area').innerHTML;
             const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
                 "<head><meta charset='utf-8'><style>" +
                 "body { font-family: 'Malgun Gothic', sans-serif; }" +
                 "table { border-collapse: collapse; width: 100%; border: 1px solid black; }" +
-                "th, td { border: 1px solid black; padding: 5px; text-align: center; font-size: 10pt; }" +
+                "th, td { border: 1px solid black; padding: 6px; text-align: center; font-size: 10pt; }" +
                 "th { background-color: #f2f2f2; font-weight: bold; }" +
-                "h1 { text-align: center; font-size: 20pt; text-decoration: underline; }" +
+                "h1 { text-align: center; font-size: 22pt; text-decoration: underline; }" +
                 "h2 { font-size: 12pt; border-left: 5px solid black; padding-left: 5px; margin-top: 20px; }" +
-                ".personal-info-header { border-top: 2px solid black; border-bottom: 1px solid gray; padding: 5px 0; margin-bottom: 20px; }" +
                 ".intro-title { font-weight: bold; font-size: 11pt; border-bottom: 1px solid #ccc; }" +
-                ".intro-text { font-size: 10pt; line-height: 1.6; margin-bottom: 15px; text-align: justify; }" +
-                ".final-footer { text-align: center; margin-top: 40px; }" +
+                ".intro-content { font-size: 10pt; line-height: 1.6; text-align: justify; }" +
+                ".doc-footer { text-align: center; margin-top: 40px; }" +
                 "</style></head><body>";
             const footer = "</body></html>";
             
-            const sourceHTML = header + content + footer;
-            const blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword' });
-            const url = URL.createObjectURL(blob);
+            const fullContent = header + html + footer;
+            const blob = new Blob(['\ufeff', fullContent], { type: 'application/msword' });
             const link = document.createElement("a");
-            link.href = url;
-            link.download = '박준_입사지원서_및_자기소개서.doc';
+            link.href = URL.createObjectURL(blob);
+            link.download = '박준_입사지원서_자기소개서_통합본.doc';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
